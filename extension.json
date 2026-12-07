@@ -1,7 +1,7 @@
 {
   "name": "PlavorMindTools",
-  "author": "PlavorSeol",
 
+  "author": "PlavorSeol",
   "config": {
     "CUGCentralAuthHierarchies": {
       "description": "Hierarchy of global user groups of CentralAuth extension",
@@ -39,9 +39,12 @@
       "public": true,
       "value": false
     },
+    "UHHApplyCSPToDeletedUploads": {
+      "description": "Whether to apply Content Security Policy for uploaded files from MediaWiki core when viewing an uploaded file that is deleted. Requires $wgCSPUploadEntryPoint to be set to true.",
+      "value": false
+    },
     "UHHEnable": {
       "description": "Whether to enable UploadHTTPHeaders tool",
-      "public": true,
       "value": false
     },
     "UPAEnable": {
@@ -54,11 +57,11 @@
   "license-name": "AGPL-3.0-or-later",
   "manifest_version": 2,
   "requires": {
-    "MediaWiki": ">= 1.45"
+    "MediaWiki": ">= 1.47"
   },
   "type": "other",
   "url": "https://github.com/PlavorMind/PlavorMindTools",
-  "version": "4.5",
+  "version": "4.6",
 
   "AutoloadNamespaces": {
     "PlavorMind\\PlavorMindTools\\": "src/",
