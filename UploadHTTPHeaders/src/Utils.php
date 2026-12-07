@@ -23,7 +23,7 @@ class Utils {
       return null;
     }
 
-    $titleString = ($specialSubpage === null) || ($specialSubpage === '') ? $request->getText('target') : $specialSubpage;
+    $titleString = $specialSubpage === null || $specialSubpage === '' ? $request->getText('target') : $specialSubpage;
 
     if ($titleString === '') {
       return null;
