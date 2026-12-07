@@ -6,6 +6,7 @@ use MediaWiki\Request\WebRequest;
 use MediaWiki\Title\Title;
 
 class Utils {
+  #[\NoDiscard]
   public static function getDeletedUploadName(WebRequest $request, ?string $specialSubpage): ?string {
     if ($request->getMethod() !== 'GET') {
       return null;
