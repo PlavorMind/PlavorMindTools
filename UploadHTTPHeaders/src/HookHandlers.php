@@ -7,7 +7,9 @@ use MediaWiki\SpecialPage\Hook\SpecialPageBeforeExecuteHook;
 
 class HookHandlers implements SpecialPageBeforeExecuteHook {
   public function onSpecialPageBeforeExecute($special, $subPage) {
-    if (!($special->getConfig()->get('UHHEnable') && $special->getName() === 'Undelete')) {
+    $settings = $special->getConfig();
+
+    if (!($settings->get('UHHEnable') && $settings->get('UHHApplyCSPToDeletedUploads') && $special->getName() === 'Undelete')) {
       return;
     }
 
@@ -24,7 +26,6 @@ class HookHandlers implements SpecialPageBeforeExecuteHook {
       return;
     }
 
-    $CSPheader = 'Content-Security-Policy: ' . $CSP;
-    $request->response()->header($CSPheader);
+    $request->response()->header("Content-Security-Policy: $CSP");
   }
 }
